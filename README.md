@@ -33,7 +33,7 @@ pip install -e ".[sign,test]"
 ### Leer un Documento Electrónico (DE)
 
 ```python
-from pysifen.de.bindings.v150.fe_v141 import RDe
+from pysifen.de.bindings.v150.de_v150 import RDe
 
 # Leer desde archivo
 rde = RDe.from_path("factura.xml")
@@ -177,8 +177,7 @@ resultado = evento_transmissao.enviar_evento(evento)
 
 | Módulo | Descripción |
 |--------|-------------|
-| `fe_v141` | Documento Electrónico principal (RDe, TDe, TgEmis, ...) |
-| `de_v150` | Tipos adicionales del DE v150 |
+| `de_v150` | Documento Electrónico v150 (RDe, TDe, TgEmis, ...) |
 | `de_types_v150` | Tipos base (enums, restricciones) |
 | `evento_v150` | Eventos (cancelación, inutilización, conformidad, ...) |
 | `evento_types_v150` | Tipos de eventos |
