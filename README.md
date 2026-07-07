@@ -32,6 +32,16 @@ pip install -e ".[sign,test]"
 
 ### Leer un Documento Electrónico (DE)
 
+> **Nota sobre v150:** el paquete `pysifen.de.bindings.v150` se genera desde
+> toda la carpeta de esquemas, que mezcla XSD v141 y v150; por colisión de
+> tipos, su root queda con estructura v141. Para trabajar con el root **v150
+> limpio** (`dSisFact`, `gValorRestaItem`, `dBasExe`) usá el paquete aislado
+> `pysifen.de.bindings.de_v150`:
+>
+> ```python
+> from pysifen.de.bindings.de_v150.de_v150 import RDe
+> ```
+
 ```python
 from pysifen.de.bindings.v150.fe_v141 import RDe
 
@@ -179,6 +189,7 @@ resultado = evento_transmissao.enviar_evento(evento)
 |--------|-------------|
 | `fe_v141` | Documento Electrónico principal (RDe, TDe, TgEmis, ...) |
 | `de_v150` | Tipos adicionales del DE v150 |
+| `de_v150.de_v150` (paquete aislado) | Root DE **v150 limpio** (RDe, TDe con dSisFact, gValorRestaItem, dBasExe) |
 | `de_types_v150` | Tipos base (enums, restricciones) |
 | `evento_v150` | Eventos (cancelación, inutilización, conformidad, ...) |
 | `evento_types_v150` | Tipos de eventos |
